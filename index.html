@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">☀</span>
+        <h1>Weather Dashboard</h1>
+      </div>
+      <p class="subtitle">Live conditions powered by REST APIs</p>
+    </header>
+
+    <section class="search-panel" aria-label="City search">
+      <form id="search-form" class="search-form" autocomplete="off">
+        <label for="city-input" class="sr-only">City name</label>
+        <input
+          type="text"
+          id="city-input"
+          name="city"
+          placeholder="Search by city (e.g. London, Tokyo)"
+          required
+          minlength="2"
+        />
+        <button type="submit" id="search-btn">
+          <span class="btn-text">Search</span>
+          <span class="btn-spinner" hidden aria-hidden="true"></span>
+        </button>
+      </form>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <main id="dashboard" class="dashboard hidden" aria-label="Weather metrics">
+      <article class="location-card">
+        <h2 id="location-name">—</h2>
+        <p id="location-meta" class="location-meta">—</p>
+        <p id="last-updated" class="last-updated">—</p>
+      </article>
+
+      <div id="metrics-grid" class="metrics-grid"></div>
+
+      <section class="details-section">
+        <h3>Additional details</h3>
+        <dl id="details-list" class="details-list"></dl>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
